@@ -9,12 +9,8 @@ import { JwtService } from "@nestjs/jwt";
 import { env } from "../config/env.js";
 import { DbService } from "../database/db.service.js";
 import type { SignupInput } from "./dto/signup.input.js";
+import { Token } from "./models/token.model.js";
 import { PasswordService } from "./password.service.js";
-
-interface TokenPayload {
-  accessToken: string;
-  refreshToken: string;
-}
 
 @Injectable()
 export class AuthService {
@@ -24,7 +20,7 @@ export class AuthService {
     private readonly passwordService: PasswordService
   ) {}
 
-  async createUser(payload: SignupInput): Promise<TokenPayload> {
+  async createUser(payload: SignupInput): Promise<Token> {
     const hashedPassword = await this.passwordService.hashPassword(
       payload.password
     );
@@ -44,12 +40,12 @@ export class AuthService {
     }
   }
 
-  async login(email: string, password: string): Promise<TokenPayload> {
+  async login(email: string, password: string): Promise<Token> {
     const user = await this.db.prisma.user.findUnique({
       where: { email },
     });
     if (!user) {
-      throw new NotFoundException(`No user found for email: ${  email}`);
+      throw new NotFoundException(`No user found for email: ${email}`);
     }
     const passwordValid = await this.passwordService.validatePassword(
       password,
@@ -68,14 +64,16 @@ export class AuthService {
   getUserFromToken(token: string) {
     try {
       const payload = this.jwtService.decode<{ userId: string }>(token);
-      if (!payload?.userId) {return null;}
+      if (!payload?.userId) {
+        return null;
+      }
       return this.validateUser(payload.userId);
     } catch {
       return null;
     }
   }
 
-  generateTokens(payload: { userId: string }): TokenPayload {
+  generateTokens(payload: { userId: string }): Token {
     return {
       accessToken: this.generateAccessToken(payload),
       refreshToken: this.generateRefreshToken(payload),

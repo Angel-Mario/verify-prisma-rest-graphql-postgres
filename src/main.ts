@@ -8,12 +8,14 @@ import { createDocs } from "./docs/create-docs.js";
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
+
   app.enableCors({
     origin: env.CORS_ORIGIN,
   });
   app.setGlobalPrefix("api");
   app.useGlobalPipes(new StandardSchemaValidationPipe());
   app.enableShutdownHooks();
+
   const docsPath = "/docs";
   app.use(
     docsPath,

@@ -17,8 +17,8 @@ import {
   ApiUnauthorizedResponse,
 } from "@nestjs/swagger";
 
+import { CurrentUser } from "../../auth/decorators/index.js";
 import { RestAuthGuard } from "../../auth/guards/rest-auth.guard.js";
-import { CurrentUser } from "../../common/decorators/current-user.decorator.js";
 import { DbService } from "../../database/db.service.js";
 import { CreateTodoDto } from "./dto/create-todo.dto.js";
 import { UpdateTodoDto } from "./dto/update-todo.dto.js";

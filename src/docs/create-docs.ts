@@ -4,8 +4,8 @@
 // oxlint-disable no-unused-vars
 
 import type { INestApplication } from "@nestjs/common";
-import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
-import type { OpenAPIObject } from '@nestjs/swagger';
+import { DocumentBuilder, SwaggerModule } from "@nestjs/swagger";
+import type { OpenAPIObject } from "@nestjs/swagger";
 
 interface DocsIntegrations {
   betterAuth?: {

@@ -7,7 +7,7 @@ import {
   ResolveField,
 } from "@nestjs/graphql";
 
-import { User } from "../../graphql/models/user.model.js";
+import { User } from "../graphql/models/user.model.js";
 import { AuthService } from "./auth.service.js";
 import { LoginInput } from "./dto/login.input.js";
 import { RefreshTokenInput } from "./dto/refresh-token.input.js";
