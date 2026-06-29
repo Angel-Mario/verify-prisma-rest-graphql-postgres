@@ -26,6 +26,12 @@ export const env = createEnv({
 
   server: {
     CORS_ORIGIN: z.string().default("*"),
+    GRAPHQL_PLAYGROUND: z
+      .string()
+      .transform((val) => val === "true")
+      .default(true),
+    JWT_ACCESS_SECRET: z.string().min(32),
+    JWT_REFRESH_SECRET: z.string().min(32),
     NODE_ENV: z
       .enum(["development", "production", "test"])
       .default("development"),
@@ -34,11 +40,5 @@ export const env = createEnv({
       .transform((val) => Number.parseInt(val, 10))
       .default(3000),
     POSTGRES_URL: z.url(),
-    GRAPHQL_PLAYGROUND: z
-      .string()
-      .transform((val) => val === "true")
-      .default(true),
-    JWT_ACCESS_SECRET: z.string().min(32),
-    JWT_REFRESH_SECRET: z.string().min(32),
   },
 });

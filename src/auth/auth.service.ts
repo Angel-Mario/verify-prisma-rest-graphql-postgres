@@ -5,12 +5,11 @@ import {
   UnauthorizedException,
 } from "@nestjs/common";
 import { JwtService } from "@nestjs/jwt";
+
 import { env } from "../config/env.js";
-import { PasswordService } from "./password.service.js";
-
 import { DbService } from "../database/db.service.js";
-
 import type { SignupInput } from "./dto/signup.input.js";
+import { PasswordService } from "./password.service.js";
 
 interface TokenPayload {
   accessToken: string;
@@ -22,7 +21,7 @@ export class AuthService {
   constructor(
     private readonly db: DbService,
     private readonly jwtService: JwtService,
-    private readonly passwordService: PasswordService,
+    private readonly passwordService: PasswordService
   ) {}
 
   async createUser(payload: SignupInput): Promise<TokenPayload> {
@@ -45,15 +44,12 @@ export class AuthService {
     }
   }
 
-  async login(
-    email: string,
-    password: string
-  ): Promise<TokenPayload> {
-const user = await this.db.prisma.user.findUnique({
-  where: { email },
-});
+  async login(email: string, password: string): Promise<TokenPayload> {
+    const user = await this.db.prisma.user.findUnique({
+      where: { email },
+    });
     if (!user) {
-      throw new NotFoundException("No user found for email: " + email);
+      throw new NotFoundException(`No user found for email: ${  email}`);
     }
     const passwordValid = await this.passwordService.validatePassword(
       password,
@@ -72,31 +68,25 @@ const user = await this.db.prisma.user.findUnique({
   getUserFromToken(token: string) {
     try {
       const payload = this.jwtService.decode<{ userId: string }>(token);
-      if (!payload?.userId) return null;
+      if (!payload?.userId) {return null;}
       return this.validateUser(payload.userId);
     } catch {
       return null;
     }
   }
 
-  generateTokens(payload: {
-    userId: string;
-  }): TokenPayload {
+  generateTokens(payload: { userId: string }): TokenPayload {
     return {
       accessToken: this.generateAccessToken(payload),
       refreshToken: this.generateRefreshToken(payload),
     };
   }
 
-  private generateAccessToken(payload: {
-    userId: string;
-  }): string {
+  private generateAccessToken(payload: { userId: string }): string {
     return this.jwtService.sign(payload);
   }
 
-  private generateRefreshToken(payload: {
-    userId: string;
-  }): string {
+  private generateRefreshToken(payload: { userId: string }): string {
     return this.jwtService.sign(payload, {
       expiresIn: "7d",
       secret: env.JWT_REFRESH_SECRET,
@@ -105,10 +95,9 @@ const user = await this.db.prisma.user.findUnique({
 
   refreshToken(token: string) {
     try {
-      const { userId } = this.jwtService.verify<{ userId: string }>(
-        token,
-        { secret: env.JWT_REFRESH_SECRET }
-      );
+      const { userId } = this.jwtService.verify<{ userId: string }>(token, {
+        secret: env.JWT_REFRESH_SECRET,
+      });
       return this.generateTokens({ userId });
     } catch {
       throw new UnauthorizedException();

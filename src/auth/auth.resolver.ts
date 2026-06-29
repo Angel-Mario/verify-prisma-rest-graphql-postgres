@@ -21,18 +21,14 @@ export class AuthResolver {
   constructor(private readonly auth: AuthService) {}
 
   @Mutation(() => Auth)
-  async signup(@Args('data') data: SignupInput) {
+  async signup(@Args("data") data: SignupInput) {
     data.email = data.email.toLowerCase();
-    const { accessToken, refreshToken } = await this.auth.createUser(
-      data
-    );
+    const { accessToken, refreshToken } = await this.auth.createUser(data);
     return { accessToken, refreshToken };
   }
 
   @Mutation(() => Auth)
-  async login(
-    @Args('data') { email, password }: LoginInput
-  ) {
+  async login(@Args("data") { email, password }: LoginInput) {
     const { accessToken, refreshToken } = await this.auth.login(
       email.toLowerCase(),
       password
@@ -45,7 +41,7 @@ export class AuthResolver {
     return this.auth.refreshToken(token);
   }
 
-  @ResolveField('user', () => User)
+  @ResolveField("user", () => User)
   user(@Parent() auth: Auth) {
     return this.auth.getUserFromToken(auth.accessToken);
   }
