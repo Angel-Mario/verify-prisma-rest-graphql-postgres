@@ -1,0 +1,52 @@
+// nest-arch
+//
+// Project scaffolding tool for NestJS applications
+//
+// This file records the options used to generate this project.
+// It can be used to reproduce the exact same project setup.
+// This file is safe to delete.
+{
+  "$schema": "./schema.json",
+  "addons": [
+    "ultracite",
+    "husky",
+    "scalar-ui"
+  ],
+  "api": [
+    "rest",
+    "graphql"
+  ],
+  "architecture": "nest-api",
+  "auth": "passport",
+  "createdAt": "2026-06-29T12:50:48.982Z",
+  "database": [
+    "postgresql"
+  ],
+  "description": "verify-prisma-rest-graphql-postgres NestJS application",
+  "extras": [
+    "docker",
+    "swagger",
+    "todo-example"
+  ],
+  "formatter": "oxlint-oxfmt",
+  "httpProvider": "express",
+  "initGit": true,
+  "installDependencies": true,
+  "microservices": [],
+  "orm": [
+    "prisma"
+  ],
+  "packageManager": "pnpm",
+  "projectName": "verify-prisma-rest-graphql-postgres",
+  "projectType": "single",
+  "reproducibleCommand": "pnpm create nest-arch@latest verify-prisma-rest-graphql-postgres --package-manager pnpm --http-provider express --project-type single --architecture nest-api --database postgresql --orm prisma --api rest graphql --auth passport --extras docker swagger todo-example --microservices none --addons ultracite husky scalar-ui --formatter oxlint-oxfmt --install-dependencies yes --git --ultracite-editors universal --ultracite-agents universal --ultracite-install-skill no",
+  "ultraciteAgents": [
+    "universal"
+  ],
+  "ultraciteEditors": [
+    "universal"
+  ],
+  "ultraciteHooks": [],
+  "ultraciteInstallSkill": "no",
+  "version": "0.0.1"
+}
